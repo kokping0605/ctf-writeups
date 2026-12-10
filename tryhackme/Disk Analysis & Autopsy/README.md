@@ -23,13 +23,13 @@ From the data source, there is the disk image (`HASAN2.E01`). Click on the image
 
 <img width="869" height="435" alt="image" src="https://github.com/user-attachments/assets/0d098cf0-8058-493d-b8dc-f4499bd8d107" />
 
-
 ---
 
 ### 2. What is the computer account name?
 Navigate to **Operating System Information** at the left panel. In **Listing**, the name of computer account is displayed in the `SYSTEM` row.
 
-**Answer:** `DESKTOP-0R59DJ3`
+<img width="845" height="440" alt="image" src="https://github.com/user-attachments/assets/c157f794-3f6d-4fed-91e3-7345d84fc168" />
+
 
 ---
 
