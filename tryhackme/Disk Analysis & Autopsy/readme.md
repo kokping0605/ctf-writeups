@@ -21,7 +21,8 @@ This room should help to reinforce what you learned in the Autopsy room. Have fu
 ### 1. What is the MD5 hash of the E01 image?
 From the data source, there is the disk image (`HASAN2.E01`). Click on the image and navigate to the **File Metadata** at the bottom panel. The hash values for the image are provided, including MD5, and SHA-1.
 
-**Answer:** `3f08c518adb3b5c1359849657a9b2079`
+<img width="869" height="435" alt="image" src="https://github.com/user-attachments/assets/0d098cf0-8058-493d-b8dc-f4499bd8d107" />
+
 
 ---
 
