@@ -65,14 +65,16 @@ In the file named `irunin.ini`, there is a variable of `LANIP` with the correspo
 ### 6. What was the MAC address of the computer? (XX-XX-XX-XX-XX-XX)
 Under the same file as in the previous question, it has revealed the corresponding MAC address. The variable of `LANNIC` is the MAC address of the computer.
 
-**Answer:** `08-00-27-2c-c4-b9`
+<img width="866" height="160" alt="image" src="https://github.com/user-attachments/assets/787b5a05-eac8-488e-a2b1-75c77b76b028" />
 
 ---
 
 ### 7. What is the name of the network card on this computer?
 The information of the network card can be found under the registry key of `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsNT\CurrentVersion\NetworkCards` (based on Google result). To navigate to the registry, we go to **Operating System Information** at the left panel and click on `SOFTWARE` in the **Listing**. Then, select **Application** at the bottom panel and navigate as follows: `Root/Microsoft/WindowNT/NetworkCards`. Click on the folder under the `NetworkCards` and the name of the network interface card are shown.
 
-**Answer:** `Intel(R) PRO/1000 MT Desktop Adapter`
+<img width="845" height="423" alt="image" src="https://github.com/user-attachments/assets/531050b2-881c-4e9d-86ac-f79661966365" />
+
+<img width="839" height="113" alt="image" src="https://github.com/user-attachments/assets/1152c17e-e3ce-48af-a60d-d283599f7852" />
 
 ---
 
