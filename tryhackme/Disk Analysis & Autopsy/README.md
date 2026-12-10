@@ -36,14 +36,14 @@ Navigate to **Operating System Information** at the left panel. In **Listing**, 
 ### 3. List all the user accounts. (alphabetical order)
 To list out all user accounts under the system, we first navigate to **Operating System User Account** at the left panel. In **Listing**, all the user accounts in the machine are listed. One can click on the header (`Username`) to sort the user account.
 
-**Answer:** `H454N,joshwa,keshav,sandhya,shreya,sivapriya,srini,suba`
+<img width="940" height="471" alt="image" src="https://github.com/user-attachments/assets/4cd04677-a5b7-4737-9ca1-5d5669fc782c" />
 
 ---
 
 ### 4. Who was the last user to log into the computer?
 To check the last user who log into the computer, we can do under the same section. Under the listing of **Operating System User Account**, click on the `Date Accessed` header to sort the order. With the last row of ascending order, we can find out the last user logged to the computer.
 
-**Answer:** `sivapriya`
+<img width="916" height="227" alt="image" src="https://github.com/user-attachments/assets/7afd3cf9-e086-4ab1-9064-fcc4c62d73c2" />
 
 ---
 
