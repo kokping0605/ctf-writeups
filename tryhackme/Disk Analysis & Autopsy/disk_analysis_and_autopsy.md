@@ -15,5 +15,6 @@ Connect to VM, start Autopsy from the desktop and click Open Case.
 <img width="858" height="434" alt="image" src="https://github.com/user-attachments/assets/cd582f02-f255-42a7-95f0-a9cf6cc30eb2" />
 
 Navigate to the location of the case file. The case file is with the extension of .aut. Open the selected case file (Tryhackme.aut). After the case file is loaded to Autopsy, click file, select **close case**, and **reopen the case** again. This step is to ensure that the Autopsy in TryHackMe VM can fully loaded the case file.
+
 <img width="688" height="508" alt="image" src="https://github.com/user-attachments/assets/b0fecd4e-aff8-4edb-96b6-5b06d64e5a87" />
 <img width="919" height="517" alt="image" src="https://github.com/user-attachments/assets/7c7ac2b7-7cca-430e-976b-326bf82c0945" />
