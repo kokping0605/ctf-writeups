@@ -20,6 +20,7 @@ Navigate to the location of the case file. The case file is with the extension o
 
 <img width="919" height="517" alt="image" src="https://github.com/user-attachments/assets/7c7ac2b7-7cca-430e-976b-326bf82c0945" />
 
+
 1. What is the MD5 hash of the E01 image?
 From the data source, there is the disk image (HASAN2.E01). Click on the image and navigate to the File Metadata at the bottom panel. The hash values for the image are provided, including MD5, and SHA-1.
 <img width="869" height="435" alt="image" src="https://github.com/user-attachments/assets/e96f8178-fa60-4150-8518-ffa2aa5aa95f" />
