@@ -50,11 +50,15 @@ To check the last user who log into the computer, we can do under the same secti
 ### 5. What was the IP address of the computer?
 There are ways to find the IP address of the computer. The registry key of `SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces` may contains the IP address. However, there is no IP address in the registry for this case. Thus, we try to look into other artifacts. Under the **Installed Programs**, we found a suspicious program of `Look@LAN 2.50 Build 35`. Based on its name, it might relate to networking, which probably have the information of IP address.
 
+<img width="880" height="441" alt="image" src="https://github.com/user-attachments/assets/a457b491-8a89-48ee-bb6f-cc0cca56d781" />
+
 Thus, we found the location of the program file. Under the `Program Files (x86)`, there is a program file named `Look@LAN`. Click on the file, there are number of configuration files. We start our investigation to find the information.
+
+<img width="908" height="247" alt="image" src="https://github.com/user-attachments/assets/5a8d0619-6900-44dc-b0b9-b1f8dbb714b5" />
 
 In the file named `irunin.ini`, there is a variable of `LANIP` with the corresponding IP address.
 
-**Answer:** `192.168.130.216`
+<img width="836" height="543" alt="image" src="https://github.com/user-attachments/assets/e9eb8c03-1c4a-4753-86e8-181c40bc1e3b" />
 
 ---
 
