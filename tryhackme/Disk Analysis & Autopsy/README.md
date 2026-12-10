@@ -81,60 +81,84 @@ The information of the network card can be found under the registry key of `HKEY
 ### 8. A user bookmarked a Google Maps location. What are the coordinates of the location?
 Go to **Web Bookmarks** at the left panel and find the link of Google Maps under **Listing**. The coordinates of the location are shown in the **Title**.
 
-**Answer:** `12°52'23.0"N 80°13'25.0"E`
+<img width="819" height="409" alt="image" src="https://github.com/user-attachments/assets/b554f542-e669-472b-b92e-ff7e14d0a5b0" />
+
 
 ---
 
 ### 9. A user has his full name printed on his desktop wallpaper. What is the user's full name?
 The `User/USERNAME/AppData/Roaming/Microsoft/Windows/Themes` folder under each users keep the non-system (user) wallpaper. Navigate to the folder for each user will give us the information. The `Users/joshwa/AppData/Roaming/Microsoft/Windows/Themes` folder consists of a wallpaper with the user's full name.
 
-**Answer:** `Anto Joshwa`
+<img width="811" height="406" alt="image" src="https://github.com/user-attachments/assets/9f6fc65e-39f7-43f7-9e49-51fa7f0d4407" />
+
 
 ---
 
 ### 10. A user had a file on her desktop. It had a flag but she changed the flag using PowerShell. What was the first flag?
 We can check by go through `Users/USERNAME/Desktop` to look for the file for each user. In `shreya`'s desktop, we found a text file `shreya.text`, with a changed flag of `flag{I_changed_it}`.
 
+<img width="824" height="414" alt="image" src="https://github.com/user-attachments/assets/70869673-fec3-4e1c-be67-13c709f7d0b8" />
+
 As from the question, the user changed the flag via PowerShell. In PowerShell, every command run is kept in `ConsoleHost_history.txt`. We can look into that file for the further information. `/Users/USERNAME/AppData/Roaming/Microsoft/Windows/PowerShell/PSReadLine` is the location where the `ConsoleHost_history.txt` located. Inspecting the file, we can see some historical command, where there is an initial content of the file, reveal by the command `Add-Content .\shreya.txt 'flag{HarleyQuinnForQueen}'`.
 
-**Answer:** `flag{HarleyQuinnForQueen}`
+<img width="758" height="378" alt="image" src="https://github.com/user-attachments/assets/f70238ea-4b63-4fc3-9f94-19439c8c7c90" />
+
 
 ---
 
 ### 11. The same user found an exploit to escalate privileges on the computer. What was the message to the device owner?
 In `shreya`'s desktop, there is a powershell file named `exploit.ps1` with script to gain administrator privilege as per the comment. The flag is in the script.
 
-**Answer:** `flag{I-hacked-you}`
+<img width="757" height="382" alt="image" src="https://github.com/user-attachments/assets/360040ca-7c73-48a9-b1d1-762923232ffd" />
+
 
 ---
 
 ### 12. 2 hack tools focused on passwords were found in the system. What are the names of these tools? (alphabetical order)
 Since they are hacking tools on Windows, we first focus on the executable file. Select **File Types**, **By Extension**, `.exe` at the right panel, we can see list of executable files. Looking into the files, we find something interesting. There is an executable named `mimikatz`, that is a password hacking tools focuses on extract plaintext passwords, password hashes, PINs, and Kerberos tickets from Windows memory.
 
+<img width="827" height="412" alt="image" src="https://github.com/user-attachments/assets/46dfa53d-f79c-421f-8a4a-8f9d6ba62358" />
+
+
 Other than that, we do not observe any other interesting executable file. We can then navigate to the **Run Programs** at the right panel to find the other programs. In the list, we found an suspicious program named `LAZAGNE.EXE`.
+
+<img width="831" height="410" alt="image" src="https://github.com/user-attachments/assets/2937fc02-8212-4366-998b-02e1c7d045c8" />
+
 
 After do some Google search, we found that it is an open-source password retrieving tool that used during the post-exploitation.
 
-**Answer:** `Lazagne, mimikatz`
+<img width="835" height="175" alt="image" src="https://github.com/user-attachments/assets/d3604990-3dfe-4fc2-92de-54117449188b" />
+
 
 ---
 
 ### 13. There is a YARA file on the computer. Inspect the file. What is the name of the author?
 YARA file normally ends with the extension of `yar`. Thus, we can utilize the search box in Autopsy to look for the file. Setting the searching word of `yar` with exact match, Autopsy will then return the result related to the searched word.
 
+<img width="821" height="427" alt="image" src="https://github.com/user-attachments/assets/cc6a3074-9272-4db1-aa0c-020a0f014e81" />
+
+
 From the returned result, we observe that is a file named `kiwi_passwords.yar.lnk`.
+
+<img width="881" height="240" alt="image" src="https://github.com/user-attachments/assets/c4e8dfb3-bb28-40e0-b63b-898164d4f41a" />
 
 Doing a Google search, we can found the author of this YARA rule file, that is available on Github.
 
+<img width="784" height="372" alt="image" src="https://github.com/user-attachments/assets/e055b710-9fda-49ce-b842-8f414a28e277" />
+
 Alternatively, we can also look into the content of the file found. It shows the path of `C:\Users\H454N\Desktop\mimikatz_trunk`. We navigate to the path, but there is not such a file. However, we found the `mimikatz_trunk` zip file in the **Downloads** of the same user. Looking into the zip file, we found the YARA rule files, in which the name of author is written inside the file.
 
-**Answer:** `Benjamin DELPY (gentilkiwi)`
+<img width="784" height="154" alt="image" src="https://github.com/user-attachments/assets/d3c2a598-0e15-469f-93b6-de862bbfd1bb" />
+
+<img width="813" height="408" alt="image" src="https://github.com/user-attachments/assets/a6d71430-da14-4951-96aa-5d14593553e2" />
 
 ---
 
 ### 14. One of the users wanted to exploit a domain controller with an MS-NRPC based exploit. What is the filename of the archive that you found? (include the spaces in your answer)
 We first look for the MS-NRPC based exploit on Google and we found that it also has the name of Zerologon. It is an exploit focuses on hacking the domain controller.
 
+<img width="814" height="171" alt="image" src="https://github.com/user-attachments/assets/366dbaca-a996-4ee7-8df1-259415736e06" />
+
 We perform the keyword search of "Zerologon" in Autopsy. From the returned result, we found the corresponding exploit file name.
 
-**Answer:** `2.2.0 20200918 Zerologon encrypted.zip`
+<img width="975" height="486" alt="image" src="https://github.com/user-attachments/assets/8ac42172-6151-49f8-8575-c4a0f1c926c3" />
