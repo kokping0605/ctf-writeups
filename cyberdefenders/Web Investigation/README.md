@@ -51,9 +51,9 @@ We then inspect the HTTP traffic through the filter. Inspecting the HTTP traffic
 ![](img/Q1.7.jpg)
 
 <details>
-<summary>Click to reveal flag</summary>
+<summary>Answer</summary>
 
-`flag{example_flag_here}`
+`111.224.250.131`
 
 </details>
 
