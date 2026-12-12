@@ -24,7 +24,7 @@ As the lead analyst in this case, you are required to analyze the network traffi
 
 Currently, we have no information regarding the system IP address and the attacker IP address. To identify our system IP address and attacker IP address, we can do it through observing the statistics in Wireshark. Select `Statistics` and choose `Endpoint`.
 
-![](/img/Q1.1.jpg)
+![](img/Q1.1.jpg)
 
 From the pop-out window, we can observe that there are 5 endpoints and 2 endpoints with a high volume of network traffic, that are `73.124.122.98` and `111.224.250.131`. Thus, we can focus on investigating these IP addresses to identify the actual attacker's IP.
 
