@@ -50,6 +50,13 @@ We then inspect the HTTP traffic through the filter. Inspecting the HTTP traffic
 
 ![](img/Q1.7.jpg)
 
+<details>
+<summary>Click to reveal flag</summary>
+
+`flag{example_flag_here}`
+
+</details>
+
 ---
 
 ### 2. If the geographical origin of an IP address is known to be from a region that has no business or expected traffic with our network, this can be an indicator of a targeted attack. Can you determine the origin city of the attacker?
