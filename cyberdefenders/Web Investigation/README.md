@@ -5,6 +5,7 @@ Examine network traffic with Wireshark to investigate web server compromise, ide
 * **Category:** Network Forensic
 * **Tactics:** Initial Access, Persistence, Command & Control
 * **Tool:** WireShark
+* **Lab:** https://cyberdefenders.org/blueteam-ctf-challenges/web-investigation/
 
 ---
 
