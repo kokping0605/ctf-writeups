@@ -28,27 +28,27 @@ Currently, we have no information regarding the system IP address and the attack
 
 From the pop-out window, we can observe that there are 5 endpoints and 2 endpoints with a high volume of network traffic, that are `73.124.122.98` and `111.224.250.131`. Thus, we can focus on investigating these IP addresses to identify the actual attacker's IP.
 
-![](/img/Q1.2.jpg)
+![](img/Q1.2.jpg)
 
 We can then inspect the network traffic statistics for these two IP addresses through the `Statistics`. Select `Statistics` and choose `Conversation`.
 
-![](/img/Q1.3.jpg)
+![](img/Q1.3.jpg)
 
 Under the IPv4 panel in the pop-out window, we can observe that there is a high volume of communication between the two identified IP addresses within a short duration. The communication between the two IPs has the highest traffic volume, but with a shortest amount of time, which is suspicious. We can focus on analyzing the protocol for further information.
 
-![](/img/Q1.4.jpg)
+![](img/Q1.4.jpg)
 
 To continue our investigation on the network protocol, select `Statistics` and choose `Protocol Hierarchy`.
 
-![](/img/Q1.5.jpg)
+![](img/Q1.5.jpg)
 
 From the pop-out window, it has shown that the majority of the traffic are HTTP traffic. Look into the details, we can see that the total number of HTTP packets is 83.4K, that is near to the number of packets between the conversation of `73.124.122.98` and `111.224.250.131`.
 
-![](/img/Q1.6.jpg)
+![](img/Q1.6.jpg)
 
 We then inspect the HTTP traffic through the filter. Inspecting the HTTP traffic, we observe that the machine at the IP of `111.224.250.131` with higher-numbered source port sent number of web request to the server at the IP of `73.124.122.98` at port `80`. We can then identify that `111.224.250.131` is the client, while `73.124.122.98` is our web server. Looking to the details of web request at the info, we found multiple web request with suspicious queries from `111.224.250.131` to the web server. The appearance of the keywords, such as `OR`, `AND`, `SELECT` and `UNION` in the web request shows that the web server suffered from the SQL injection attack. Thus, we can confirm that the attacker's IP is `111.224.250.131`.
 
-![](/img/Q1.7.jpg)
+![](img/Q1.7.jpg)
 
 ---
 
@@ -56,7 +56,7 @@ We then inspect the HTTP traffic through the filter. Inspecting the HTTP traffic
 
 Looking the geographical origin of an IP address can be done by using online tools. One can go to https://whatismyipaddress.com/ip-lookup and enter the attacker's IP. The returned result shows the origin city of the attacker.
 
-![](/img/Q2.jpg)
+![](img/Q2.jpg)
 
 ---
 
@@ -64,7 +64,7 @@ Looking the geographical origin of an IP address can be done by using online too
 
 As per previous investigation, we identified the pattern of SQL injection attacks. Looking into the info column, the attack is mainly focusing on the `search.php` script.
 
-![](/img/Q3.jpg)
+![](img/Q3.jpg)
 
 ---
 
@@ -78,11 +78,11 @@ ip.src==111.224.250.131 and ip.dst ==73.124.22.98 and http.request.uri contains 
 
 This filter will filter out the packets with the source IP of `111.224.250.131` and destination IP of `73.124.22.98` with the HTTP URI that contains the vulnerable PHP script of `search.php`. By observing the filtered traffic, we can identify the first SQLi attempt by the attacker.
 
-![](/img/Q4.1.jpg)
+![](img/Q4.1.jpg)
 
 To observe the actual query, we can decode the encoded query on CyberChef. First, copy the Request URI value on WireShark. Cyberchef is accessible at https://gchq.github.io/CyberChef/. In CyberChef, select URL Decode as the Recipe and input the copied URI. The decoded URI is shown in the Output.
 
-![](/img/Q4.2.jpg)
+![](img/Q4.2.jpg)
 
 ---
 
@@ -96,11 +96,11 @@ http contains "INFORMATION_SCHEMA.SCHEMATA"
 
 The returned result shows the request URI by the attacker to retrieve the available databases.
 
-![](/img/Q5.1.jpg)
+![](img/Q5.1.jpg)
 
 The decoded URI can be obtained with the CyberChef.
 
-![](/img/Q5.2.jpg)
+![](img/Q5.2.jpg)
 
 The decoded URI is as follows:
 
@@ -116,11 +116,11 @@ The above SQLi attack command will aggregate the result query for book with the 
 
 First, we can look for the database target by the attacker. To find out all available databases, we can utilize the filtered result from the previous question. We can follow the HTTP stream to obtain the corresponding response from the web server. Right click on the packet, `Follow`, select `HTTP Stream`.
 
-![](/img/Q6.1.jpg)
+![](img/Q6.1.jpg)
 
 The web server responds with follows: `qxvbq["mysql", "information_schema", "performance_schema", "sys", "bookworld_db"]qvpjq`. We can observe that there are five available database's names be returned. According to our scenario, the database of `"bookworld_db"` might possess the table related to the website users data. Thus, we can look for the web request that contains that database's name.
 
-![](/img/Q6.2.jpg)
+![](img/Q6.2.jpg)
 
 We can utilize the following filter to observe the SQLi attack related to that database:
 
@@ -130,7 +130,7 @@ http contains "bookworld_db"
 
 This filter will filter out the web request that contains the mentioned database's name. From the results, we can observe some suspicious web requests related to that database. We copy the queries and decode them at CyberChef.
 
-![](/img/Q6.3.jpg)
+![](img/Q6.3.jpg)
 
 The encoded URI as follows:
 
@@ -142,7 +142,7 @@ The encoded URI as follows:
 
 From the decoded URI, we found the table related to the website users.
 
-![](/img/Q6.4.jpg)
+![](img/Q6.4.jpg)
 
 ---
 
@@ -156,7 +156,7 @@ ip.src == 111.224.250.131 and http.request.method == POST
 
 From the result, it shows that the attacker is interacted with the `/admin/login.php` page, submit username and password to gain the access. Besides, the Referrer header of `http://bookworldstore.com/admin/login.php` shows that the attacker is intentionally visit to the page. Furthermore, the `PHPSESSID` cookies indicate that the attacker might have gain or hijack a session.
 
-![](/img/Q7.jpg)
+![](img/Q7.jpg)
 
 ---
 
@@ -170,11 +170,11 @@ http contains "/admin/login.php" and http.request.method == POST
 
 From our inspection, we found that the attacker utilized the username of `admin` with the password of `admin123!` to gain the access and login as administrator. The HTTP status code of `302 Found` confirms that the attacker successfully gain the access and redirect to the admin page of `"/admin/index.php"`.
 
-![](/img/Q8.1.jpg)
+![](img/Q8.1.jpg)
 
 In the later investigation, it shows that the attacker successfully get to the `/admin/index.php` page, with a cookie, indicating that a new session is established for the authenticated user.
 
-![](/img/Q8.2.jpg)
+![](img/Q8.2.jpg)
 
 ---
 
@@ -188,4 +188,4 @@ http contains "/admin/index.php" and http.request.method = POST
 
 Inspect the HTTP stream of the targeted packet, we successfully found the malicious script uploaded by the attacker to the server.
 
-![](/img/Q9.jpg)
+![](img/Q9.jpg)
