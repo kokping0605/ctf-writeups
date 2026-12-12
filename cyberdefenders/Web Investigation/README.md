@@ -65,6 +65,13 @@ Looking the geographical origin of an IP address can be done by using online too
 
 ![](img/Q2.jpg)
 
+<details>
+<summary><b>Answer</b></summary>
+
+`Shijiazhuang`
+
+</details>
+
 ---
 
 ### 3. Identifying the exploited script allows security teams to understand exactly which vulnerability was used in the attack. This knowledge is critical for finding the appropriate patch or workaround to close the security gap and prevent future exploitation. Can you provide the vulnerable PHP script name?
@@ -72,6 +79,13 @@ Looking the geographical origin of an IP address can be done by using online too
 As per previous investigation, we identified the pattern of SQL injection attacks. Looking into the info column, the attack is mainly focusing on the `search.php` script.
 
 ![](img/Q3.jpg)
+
+<details>
+<summary><b>Answer</b></summary>
+
+`search.php`
+
+</details>
 
 ---
 
@@ -90,6 +104,13 @@ This filter will filter out the packets with the source IP of `111.224.250.131` 
 To observe the actual query, we can decode the encoded query on CyberChef. First, copy the Request URI value on WireShark. Cyberchef is accessible at https://gchq.github.io/CyberChef/. In CyberChef, select URL Decode as the Recipe and input the copied URI. The decoded URI is shown in the Output.
 
 ![](img/Q4.2.jpg)
+
+<details>
+<summary><b>Answer</b></summary>
+
+`/search.php?search=book and 1=1; -- -`
+
+</details>
 
 ---
 
@@ -116,6 +137,13 @@ The decoded URI is as follows:
 ```
 
 The above SQLi attack command will aggregate the result query for book with the result returned from `SCHEMATA` table. The collected available databases' name will be concatenated, such that with a start marker of `qxvbq`, databases' name and end with an end marker of `qvpjq`.
+
+<details>
+<summary><b>Answer</b></summary>
+
+`/search.php?search=book' UNION ALL SELECT NULL,CONCAT(0x7178766271,JSON_ARRAYAGG(CONCAT_WS(0x7a76676a636b,schema_name)),0x7176706a71) FROM INFORMATION_SCHEMA.SCHEMATA-- -`
+
+</details>
 
 ---
 
@@ -151,6 +179,13 @@ From the decoded URI, we found the table related to the website users.
 
 ![](img/Q6.4.jpg)
 
+<details>
+<summary><b>Answer</b></summary>
+
+`customers`
+
+</details>
+
 ---
 
 ### 7. The website directories hidden from the public could serve as an unauthorized access point or contain sensitive functionalities not intended for public access. Can you provide the name of the directory discovered by the attacker?
@@ -164,6 +199,13 @@ ip.src == 111.224.250.131 and http.request.method == POST
 From the result, it shows that the attacker is interacted with the `/admin/login.php` page, submit username and password to gain the access. Besides, the Referrer header of `http://bookworldstore.com/admin/login.php` shows that the attacker is intentionally visit to the page. Furthermore, the `PHPSESSID` cookies indicate that the attacker might have gain or hijack a session.
 
 ![](img/Q7.jpg)
+
+<details>
+<summary><b>Answer</b></summary>
+
+`/admin/`
+
+</details>
 
 ---
 
@@ -183,6 +225,13 @@ In the later investigation, it shows that the attacker successfully get to the `
 
 ![](img/Q8.2.jpg)
 
+<details>
+<summary><b>Answer</b></summary>
+
+`admin:admin123!`
+
+</details>
+
 ---
 
 ### 9. We need to determine if the attacker gained further access or control of our web server. What's the name of the malicious script uploaded by the attacker?
@@ -196,3 +245,10 @@ http contains "/admin/index.php" and http.request.method = POST
 Inspect the HTTP stream of the targeted packet, we successfully found the malicious script uploaded by the attacker to the server.
 
 ![](img/Q9.jpg)
+
+<details>
+<summary><b>Answer</b></summary>
+
+`NVri2vhp.php`
+
+</details>
