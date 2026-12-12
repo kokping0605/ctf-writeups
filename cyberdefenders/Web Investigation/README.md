@@ -51,7 +51,7 @@ We then inspect the HTTP traffic through the filter. Inspecting the HTTP traffic
 ![](img/Q1.7.jpg)
 
 <details>
-<summary>**Answer**</summary>
+<summary><b>Answer</b></summary>
 
 `111.224.250.131`
 
