@@ -1,7 +1,5 @@
 # Cipher's Secret Message
 
----
-
 **Scenario:** One of the Ciphers' secret messages was recovered from an old system alongside the encryption algorithm, but we are unable to decode it.
 
 **Order:** Can you help void to decode the message?
@@ -21,3 +19,6 @@ def enc(plaintext):
 with open("message.txt", "w") as f:
     f.write(enc(FLAG))
 ```
+
+---
+
