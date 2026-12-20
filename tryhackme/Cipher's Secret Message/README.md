@@ -24,7 +24,7 @@ with open("message.txt", "w") as f:
 
 ---
 
-From the encryption algorithm, we know that there is an enumerate for plaintext, where `i` is the index and `c` is each character of the `plaintext`. The `chr((ord(c)...)` only execute if the current plaintext character is an alphabert. Otherwise, the character remains as the plaintext character. When the encryption algprithm dealing with an alphabert, it will check if it is uppercase or lowercase.
+From the encryption algorithm, we know that there is an enumerate for plaintext, where `i` is the index and `c` is each character of the `plaintext`. The `chr((ord(c)...)` only execute if the current plaintext character is an alphabet. Otherwise, the character remains as the plaintext character. When the encryption algprithm dealing with an alphabet, it will check if it is uppercase or lowercase.
 
 For uppercase, `base` is assign with the value of `ord('A')`, that is **65** in ASCII. For lowercase, `base` will be **97**, as it is assign with `ord('a')`. During the encryption, the algorithm will first compute the follows:
 ```text
