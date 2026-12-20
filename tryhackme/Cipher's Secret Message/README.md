@@ -39,11 +39,12 @@ def dec(ciphertext):
         for i, c in enumerate(ciphertext)
     )
 '''
+
 With this operation, we can reveal the original plaintext.
 
 <details>
-<summary><b>THM{a_sm4ll_crypt0_message_to_st4rt_with_THM_cracks}</b></summary>
+<summary><b>Answer</b></summary>
 
-`Shijiazhuang`
+`THM{a_sm4ll_crypt0_message_to_st4rt_with_THM_cracks}`
 
 </details>
