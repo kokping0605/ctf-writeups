@@ -20,6 +20,8 @@ with open("message.txt", "w") as f:
     f.write(enc(FLAG))
 ```
 
+**Room:** https://tryhackme.com/room/hfb1cipherssecretmessage 
+
 ---
 
 From the encryption algorithm, we know that there is an enumerate for plaintext, where `i` is the index and `c` is each character of the `plaintext`. The `chr((ord(c)...)` only execute if the current plaintext character is an alphabert. Otherwise, the character remains as the plaintext character. When the encryption algprithm dealing with an alphabert, it will check if it is uppercase or lowercase.
