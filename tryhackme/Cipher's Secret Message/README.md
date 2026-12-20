@@ -31,6 +31,7 @@ ord(c) - base + i
 That is convert the character into ASCII, minus with the `base` and add with the current index `i`. It will then take it as **dividend**, to divide with the divisor of **26** and take the **remainder**, add with the base. The final value will convert to ASCII character with the `chr` function.
 
 Actually, the entire ecryption process is just encrypt the plaintext with **shifting** the character by the current index, that is a Caesar cipher. For instance, suppose we have plaintext `AAaa`. Substituting to the algorithm, we would get the ciphertext of `ABcd`. Thus, to recover the plaintext, we just need to shift back by minusing the current index by changing `+i` to `-i`, that is:
+
 ```code
 def dec(ciphertext):
     return "".join(
