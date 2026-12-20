@@ -6,7 +6,7 @@
 
 **Message:** a_up4qr_kaiaf0_bujktaz_qm_su4ux_cpbq_ETZ_rhrudm
 
-```code
+```python
 from secret import FLAG
 
 def enc(plaintext):
