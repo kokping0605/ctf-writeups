@@ -26,3 +26,8 @@ From the result, it shows two lines of text, that seems like set by the user. Fr
 ```ssh
 ssh ubuntu@10.49.187.49
 ```
+By entering the password, we can successfully login to the target system, as shown in the figure below.
+
+![](img/3.ssh_login.jpg)
+
+After login to the machine, we can then navigate in the directory to find the flag. The figure shows the process of finding the flag.
