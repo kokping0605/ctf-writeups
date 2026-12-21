@@ -1,1 +1,12 @@
+# Intermediate Nmap
 
+You've learned some great nmap skills! Now can you combine that with other skills with netcat and protocols, to log in to this machine and find the flag? This VM 10.49.187.49 is listening on a high port, and if you connect to it it may give you some information you can use to connect to a lower port commonly used for remote access!
+
+**Room:** https://tryhackme.com/room/intermediatenmap
+
+---
+
+From the information given, we know that the target machine with the IP address of `10.49.187.49` is listening on a high port. By default, Nmap only scans for the top 1000 port. Thus, we need to perform a full port scan to identify the **high open port**. This can be achieved with the following command:
+```nmap
+nmap -sT -p- 10.49.187.49
+```
