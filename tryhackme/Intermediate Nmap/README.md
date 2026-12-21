@@ -31,3 +31,12 @@ By entering the password, we can successfully login to the target system, as sho
 ![](img/3.ssh_login.jpg)
 
 After login to the machine, we can then navigate in the directory to find the flag. The figure shows the process of finding the flag.
+
+![](img/4.flag.jpg)
+
+<details>
+<summary><b>Answer</b></summary>
+
+`flag{251f309497a18888dde5222761ea88e4}`
+
+</details>
