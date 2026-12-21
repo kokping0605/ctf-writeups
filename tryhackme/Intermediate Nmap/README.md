@@ -18,3 +18,11 @@ From the scanning result, it shows that there are two high ports, namely `13080`
 ```netcat
 nc 10.49.187.49 31337
 ```
+This command will use `netcat` to connect to the target machine at the port `31337`, since we already know that the machine is listening on a high port. The result is shown as follows:
+
+![](img/2.nc_result.jpg)
+
+From the result, it shows two lines of text, that seems like set by the user. From the text, we can know that it is a username and password pair of `ubuntu:Dafdas!!/str0ng`. With this information, we can then try to connect to the lower port for remote access, that is `SSH` at port `22`, as per our previous scanning result. We can connect to the target with the command:
+```ssh
+ssh ubuntu@10.49.187.49
+```
