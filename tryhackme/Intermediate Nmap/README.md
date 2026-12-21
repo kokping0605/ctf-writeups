@@ -11,19 +11,8 @@ From the information given, we know that the target machine with the IP address 
 nmap -sT -p- 10.49.187.49
 ```
 
-```
-Starting Nmap 7.98 ( https://nmap.org ) at 2026-12-21 22:47 +0800
-Nmap scan report for 10.49.187.49
-Host is up (0.076s latency).
-Not shown: 65531 closed tcp ports (conn-refused)
-PORT      STATE    SERVICE
-22/tcp    open     ssh
-2222/tcp  open     EtherNetIP-1
-13080/tcp filtered unknown
-31337/tcp open     Elite
+![](img/1.Nmap_scan_result.jpg)
 
-Nmap done: 1 IP address (1 host up) scanned in 516.25 seconds
-```
 From the scanning result, it shows that there are two high ports, namely `13080` and `31337`. For `13080`, the scanning result shown that the port is `filtered`, in which the port is blocked. Thus, we can focus on interact with `31337`. To interact with that port, we can use `netcat` to achieve it by the following command:
 ```netcat
 nc 10.49.187.49 31337
