@@ -11,6 +11,7 @@ From the information given, we know that the target machine with the IP address 
 nmap -sT -p- 10.49.187.49
 ```
 In this command, `-sT` tells the nmap to perform the scan via TCP 3-way handshake to identify the port, while `-p-` flag is to trigger the full port scan. The scanning result is shown in the figure below.
+
 ![](img/1.Nmap_scan_result.jpg)
 
 From the scanning result, it shows that there are two high ports, namely `13080` and `31337`. For `13080`, the scanning result shown that the port is `filtered`, in which the port is blocked. Thus, we can focus on interact with `31337`. To interact with that port, we can use `netcat` to achieve it by the following command:
