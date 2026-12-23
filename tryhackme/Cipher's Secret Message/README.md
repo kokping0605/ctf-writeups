@@ -9,6 +9,7 @@
 ```python
 from secret import FLAG
 
+# Given Encryption Algorithm
 def enc(plaintext):
     return "".join(
         chr((ord(c) - (base := ord('A') if c.isupper() else ord('a')) + i) % 26 + base) 
