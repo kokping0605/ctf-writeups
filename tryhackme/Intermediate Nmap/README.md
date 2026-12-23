@@ -12,7 +12,11 @@ nmap -sT -p- 10.49.187.49
 ```
 In this command, `-sT` tells the nmap to perform the scan via TCP 3-way handshake to identify the port, while `-p-` flag is to trigger the full port scan. The scanning result is shown in the figure below.
 
+<div align="center">
+  
 ![](img/1.Nmap_scan_result.jpg)
+
+</div>
 
 From the scanning result, it shows that there are two high ports, namely `13080` and `31337`. For `13080`, the scanning result shown that the port is `filtered`, in which the port is blocked. Thus, we can focus on interact with `31337`. To interact with that port, we can use `netcat` to achieve it by the following command:
 ```netcat
@@ -20,7 +24,11 @@ nc 10.49.187.49 31337
 ```
 This command will use `netcat` to connect to the target machine at the port `31337`, since we already know that the machine is listening on a high port. The result is shown as follows:
 
+<div align="center">
+  
 ![](img/2.nc_result.jpg)
+
+</div>
 
 From the result, it shows two lines of text, that seems like set by the user. From the text, we can know that it is a username and password pair of `ubuntu:Dafdas!!/str0ng`. With this information, we can then try to connect to the lower port for remote access, that is `SSH` at port `22`, as per our previous scanning result. We can connect to the target with the command:
 ```ssh
@@ -28,11 +36,19 @@ ssh ubuntu@10.49.187.49
 ```
 By entering the password, we can successfully login to the target system, as shown in the figure below.
 
+<div align="center">
+  
 ![](img/3.ssh_login.jpg)
+
+</div>
 
 After login to the machine, we can then navigate in the directory to find the flag. The figure shows the process of finding the flag.
 
+<div align="center">
+  
 ![](img/4.flag.jpg)
+
+</div>
 
 <details>
 <summary><b>Answer</b></summary>
