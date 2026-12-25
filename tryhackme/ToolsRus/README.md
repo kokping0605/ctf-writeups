@@ -14,4 +14,10 @@ This room will introduce you to the following tools:
 **Room:** https://tryhackme.com/room/toolsrus
 
 ---
+## Scenario
 
+From the given IP address, it is an web application.
+
+### 1. What directory can you find, that begins with a "g"?
+
+To enumerate the directory, we can utilize the `Dirbuster`. In Kali Linux, we launch `Dirbuster`, define the target URL `http://` and the wordlist of 
