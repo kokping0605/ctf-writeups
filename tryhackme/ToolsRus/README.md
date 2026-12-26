@@ -4,7 +4,7 @@
   
 ![](img/00.toolsrus.jpeg)
 
-</div
+</div>
 
 Practise using tools such as dirbuster, hydra, nmap, nikto and metasploit
 
