@@ -39,7 +39,7 @@ Once the enumeration is done, we only discover one directory that begins with a 
 
 <div align="center">
   
-![](img/3._enum_result.jpg)
+![](img/3.enum_result.jpg)
 
 </div>
 
