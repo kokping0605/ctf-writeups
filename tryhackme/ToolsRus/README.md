@@ -1,11 +1,5 @@
 # ToolsRus
 
-<div align="center">
-  
-![](img/00.toolsrus.jpeg)
-
-</div>
-
 Practise using tools such as dirbuster, hydra, nmap, nikto and metasploit
 
 Your challenge is to use the tools listed below to enumerate a server, gathering information along the way that will eventually lead to you taking over the machine.
