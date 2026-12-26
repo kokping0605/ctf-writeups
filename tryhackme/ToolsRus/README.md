@@ -19,7 +19,7 @@ From the given IP address `10.48.163.46`, it is an web application.
 
 <div align="center">
   
-![](img/1.webapp.jpg)
+![](img/01.webapp.jpg)
 
 </div>
 
@@ -31,7 +31,7 @@ To enumerate the directory, we can utilize the `Dirbuster`. In Kali Linux, we la
 
 <div align="center">
   
-![](img/2.dirbuster_setting.jpg)
+![](img/02.dirbuster_setting.jpg)
 
 </div>
 
@@ -39,7 +39,7 @@ Once the enumeration is done, we only discover one directory that begins with a 
 
 <div align="center">
   
-![](img/3.enum_result.jpg)
+![](img/03.enum_result.jpg)
 
 </div>
 
@@ -58,7 +58,7 @@ To observe the name, we can go to the browser and append the directory after the
 
 <div align="center">
   
-![](img/4._name_in_dir.jpg)
+![](img/04._name_in_dir.jpg)
 
 </div>
 
@@ -69,7 +69,7 @@ curl http://10.48.163.46/guidelines/
 
 <div align="center">
   
-![](img/5._name_in_dir_curl.jpg)
+![](img/05._name_in_dir_curl.jpg)
 
 </div>
 
@@ -88,7 +88,7 @@ From the scanning result of `Dirbuster`, we found that there is a directory that
 
 <div align="center">
   
-![](img/6.authentication.jpg)
+![](img/06.authentication.jpg)
 
 </div>
 
@@ -112,7 +112,7 @@ The `-l` flag define the input usermane, while `-P` is the password wordlist tha
 
 <div align="center">
   
-![](img/7.hydra.jpg)
+![](img/07.hydra.jpg)
 
 </div>
 
@@ -136,7 +136,7 @@ From the scanning result, it shows that port `1234` and port `8009` are running 
 
 <div align="center">
   
-![](img/8.nmap.jpg)
+![](img/08.nmap.jpg)
 
 </div>
 
@@ -144,7 +144,7 @@ We try to look for these service from browser. When we reach to `http://10.48.16
 
 <div align="center">
   
-![](img/9.port.jpg)
+![](img/09.port.jpg)
 
 </div>
 
