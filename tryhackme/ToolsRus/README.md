@@ -58,7 +58,7 @@ To observe the name, we can go to the browser and append the directory after the
 
 <div align="center">
   
-![](img/04._name_in_dir.jpg)
+![](img/04.name_in_dir.jpg)
 
 </div>
 
@@ -69,7 +69,7 @@ curl http://10.48.163.46/guidelines/
 
 <div align="center">
   
-![](img/05._name_in_dir_curl.jpg)
+![](img/05.name_in_dir_curl.jpg)
 
 </div>
 
@@ -191,10 +191,6 @@ From the scanning result, it does not reveal any useful information related to *
   
 ![](img/11.web1234.jpg)
 
-</div>
-
-<div align="center">
-  
 ![](img/12.webdoc.jpg)
 
 </div>
